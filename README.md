@@ -1,5 +1,3 @@
-This is the Starter Repo for embedded systems projects.
-
 This repository supports **Keil uVision (primary)** and **VS Code + arm-none-eabi (optional)** workflows.
 
 ## Project workflow (6 steps)
