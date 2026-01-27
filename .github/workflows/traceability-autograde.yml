@@ -4,11 +4,13 @@ on:
   push:
     paths:
       - 'docs/traceability.csv'
+      - 'docs/traceability_Template.csv'
       - 'scripts/score_traceability.py'
       - '.github/workflows/traceability-autograde.yml'
   pull_request:
     paths:
       - 'docs/traceability.csv'
+      - 'docs/traceability_Template.csv'
       - 'scripts/score_traceability.py'
       - '.github/workflows/traceability-autograde.yml'
 
@@ -22,4 +24,14 @@ jobs:
 
       - name: Run traceability autograder
         run: |
-          python3 scripts/score_traceability.py docs/traceability.csv
+          if [ -f docs/traceability.csv ]; then
+            echo "Using docs/traceability.csv"
+            python3 scripts/score_traceability.py docs/traceability.csv
+          elif [ -f docs/traceability_Template.csv ]; then
+            echo "Using docs/traceability_Template.csv"
+            python3 scripts/score_traceability.py docs/traceability_Template.csv
+          else
+            echo "ERROR: No traceability CSV found."
+            echo "Expected docs/traceability.csv or docs/traceability_Template.csv"
+            exit 1
+          fi
