@@ -1,0 +1,6 @@
+﻿Req ID,Type,Requirement,Spec reference,Implementation (file:function),Verification (TC IDs),Evidence path(s),Status,Notes
+RQ-01,Functional,Print distance as integer cm over UART,Example spec §X.Y,uart0.c:Uart_PrintDistanceCm,TC-MOD-001,evidence/TC-MOD-001_uart_print.txt,In progress,Module-level formatting check (single module).
+RQ-02,Functional,SW1 press triggers a single measurement and updates output,Example spec §X.Y,app.c:App_OnSw1Press; switch.c:Sw1_Init,TC-INT-001,evidence/TC-INT-001_sw1_trigger.mp4,Not started,Integration: switch + app + measurement + UART/LED update.
+RQ-03,Functional,Distance <10 cm blinks red LED at 2 Hz,Example spec §X.Y,systick.c:SysTick_Handler; led.c:Led_SetMode,TC-SYS-001,evidence/TC-SYS-001_red_2hz.mp4,Not started,System/acceptance: end-to-end observed behavior.
+CN-01,Constraint,Do NOT use SysTick to measure echo pulse width,Example spec §X.Y,echo_measure.c: uses GPTM only,CR-001,evidence/CR-001_no_systick_echo.md,Not started,Constraint review: code/config inspection + short note.
+RQ-04,Design,Compare echo method A vs B (jitter/CPU/accuracy),Example spec §X.Y,echo_a.c; echo_b.c; docs/compare_echo.md,CMP-001,evidence/CMP-001_results.csv; evidence/CMP-001_plot.png,Not started,Comparison deliverable: table/plots + brief discussion.
