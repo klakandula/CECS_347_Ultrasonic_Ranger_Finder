@@ -1,0 +1,25 @@
+name: Traceability Autograder
+
+on:
+  push:
+    paths:
+      - 'traceability/csv/traceability.csv'
+      - 'traceability/csv/check_csv_traceability.py'
+      - '.github/workflows/traceability-autograde.yml'
+  pull_request:
+    paths:
+      - 'traceability/csv/traceability.csv'
+      - 'traceability/csv/check_csv_traceability.py'
+      - '.github/workflows/traceability-autograde.yml'
+
+jobs:
+  traceability-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run traceability CSV autograder
+        run: |
+          python3 traceability/csv/check_csv_traceability.py traceability/csv/traceability.csv
