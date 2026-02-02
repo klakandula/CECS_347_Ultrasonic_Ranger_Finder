@@ -174,15 +174,13 @@ Refer to CECS347 Lecture 1 - Embedded Software Design and Devlopment Process.ppt
 
  
 
-## 3. Timing and Accuracy Considerations 
+## 3. Timing and Accuracy Considerations NICK 
 
-**REPLACE ME:** Explain how timing is measured, clock sources used, and expected accuracy. 
+Edge triggered interupt and period hardware timer 
 
- 
+When the echo pin rises, the interupt captures the current timer value and when it falls, a second interrupt captures the new value. 
 
-*Example:* “SysTick runs at 16 MHz, providing sub-microsecond resolution but with interrupt latency.” 
-
- 
+Timer runs at 16 MHz, providing sub-microsecond resolution but with interrupt latency. Prescaler can be used to further refine if necessary. 
 
 --- 
 
@@ -224,13 +222,11 @@ Refer to CECS347 Lecture 1 - Embedded Software Design and Devlopment Process.ppt
 
  
 
-## 5. Intended Use 
+## 5. Intended Use  NICK 
 
-**REPLACE ME:** State whether this is a candidate design, fallback option, or comparison alternative. 
+Candidate Design  
 
- 
-
-*Example:* “This solution is proposed as an alternative design to be compared against a hardware timer-based approach.” 
+This solution is proposed as our candidate design and will be our first choice for executing this project 
 
  
 
@@ -370,15 +366,13 @@ Refer to CECS347 Lecture 1 - Embedded Software Design and Devlopment Process.ppt
 
  
 
-## 3. Timing and Accuracy Considerations 
+## 3. Timing and Accuracy Considerations NICK 
 
-**REPLACE ME:** Explain how timing is measured, clock sources used, and expected accuracy. 
+Input Edge Time Mode 
 
- 
+Use TAR reg to record exact moment edge edge event occurs 
 
-*Example:* “SysTick runs at 16 MHz, providing sub-microsecond resolution but with interrupt latency.” 
-
- 
+Timer runs at 16 MHz. Using it with 8 bit prescaler makes it a 24 bit timer. More precise but it is our fallback because option A is what is required for the project. 
 
 --- 
 
@@ -420,14 +414,14 @@ Refer to CECS347 Lecture 1 - Embedded Software Design and Devlopment Process.ppt
 
  
 
-## 5. Intended Use 
+## 5. Intended Use NICK 
 
-**REPLACE ME:** State whether this is a candidate design, fallback option, or comparison alternative. 
-
- 
-
-*Example:* “This solution is proposed as an alternative design to be compared against a hardware timer-based approach.” 
+Fallback option 
 
  
 
----
+This solution is proposed as a fallback option in case Option A does not work. 
+
+ 
+
+--- 
