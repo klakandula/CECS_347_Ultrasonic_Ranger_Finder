@@ -105,20 +105,20 @@ This solution measures the ultrasonic echo pulse using GPIO edge interrupts and 
 **REPLACE ME:** List each software module, its purpose, and at least one public function. 
 
  
-- `ultrasonic.c / .h` - ultrasonic sensor interface 
-  `uint32_t int ReadDistanceCM(void);` — Triggers sensor and computes distance 
-- `pll.c / .h` - Configure system clock 
-  `void PLL_Init(void);` — Sets system clock to 16 Mhz 
-- `gpio.c / .h`  - Configure gpio pins for LEDs, switches, trigger, echo, intpts 
-  `void GPIO_Init(void);` — Intialize GPIO pins and interrupt settings 
-- `timer_trigger.c / .h` - generate trigger pulse 
-  `void trigger_pulse(void);` — drive trigger pin high 
-- `timer_echo.c / .h` - measure echo pulse 
-  `uint32_t_t echo_pulsewidth(void);` — return measured echo high pulse 
-- `systick.c / .h` - control blinking of ledontrol  
-  `void systick_init(void);` — intialize systick with interrupts 
-- `uart.c / .h` - generate trigger pulse 
-  `void uart_string(void);` — send string to pc serial terminal 
+- `ultrasonic.cï¿½/ .h`ï¿½- ultrasonic sensor interfaceï¿½
+ï¿½ `uint32_tï¿½intï¿½ReadDistanceCM(void);`ï¿½ï¿½ Triggers sensor and computes distanceï¿½
+- `pll.cï¿½/ .h`ï¿½- Configure system clockï¿½
+ï¿½ `voidï¿½PLL_Init(void);`ï¿½ï¿½ï¿½Sets system clock to 16ï¿½Mhzï¿½
+- `gpio.cï¿½/ .h`ï¿½ï¿½-ï¿½Configureï¿½gpioï¿½pins for LEDs, switches, trigger, echo,ï¿½intptsï¿½
+ï¿½ `voidï¿½GPIO_Init(void);`ï¿½ï¿½ï¿½Intializeï¿½GPIO pinsï¿½and interrupt settingsï¿½
+- `timer_trigger.cï¿½/ .h`ï¿½- generate trigger pulseï¿½
+ï¿½ `voidï¿½trigger_pulse(void);`ï¿½ï¿½ï¿½drive trigger pin highï¿½
+- `timer_echo.cï¿½/ .h`ï¿½- measure echo pulseï¿½
+ï¿½ `uint32_t_tï¿½echo_pulsewidth(void);` ï¿½ï¿½return measured echo high pulseï¿½
+- `systick.cï¿½/ .h`ï¿½- control blinking ofï¿½ledontrolï¿½ï¿½
+ï¿½ `void systick_init(void);`ï¿½ï¿½ï¿½intializeï¿½systickï¿½with interruptsï¿½
+- `uart.cï¿½/ .h`ï¿½- generate trigger pulseï¿½
+ï¿½ `voidï¿½uart_string(void);`ï¿½ï¿½ send string to pc serial terminalï¿½
 
  
 
@@ -130,7 +130,7 @@ This solution measures the ultrasonic echo pulse using GPIO edge interrupts and 
 
 ### Data Flow 
 
-Sw1 Press -> Trigger Pulse Generation -> HC-SR04 Sensor -> ECHO high pulse -> GPIO Rising edge interrupt -> GPIO falling edge interrupt -> Pulse Width calculations -> Distance Calculation -> LED control logic -> UART0 Output 
+Sw1 Press -> Trigger Pulse Generation -> HC-SR04 Sensor -> ECHO high pulse -> GPIOï¿½Rising edge interrupt -> GPIO falling edge interrupt -> Pulse Width calculationsï¿½-> Distance Calculation -> LED control logic -> UART0 Outputï¿½
 ``` 
 
  
@@ -177,21 +177,25 @@ Timer runs at 16 MHz, providing sub-microsecond resolution but with interrupt la
 
 ### Advantages 
 
-**REPLACE ME:** List strengths of this solution. 
+Easier to understand and debug 
 
- 
+Doesnâ€™t rely on specialized timer capture features 
 
-*Example:* 
+Periodic over capture mode for timer configuration 
 
-- Simpler peripheral configuration 
-
-- Easier to debug 
+Meets constraints 
 
  
 
 ### Tradeoffs 
 
-**REPLACE ME:** List limitations or risks. 
+Timing accuracy is reduced  
+
+Multiple interrupts can delay handling 
+
+For both rising and falling edge there are two GPIO interrupts 
+
+Complex software 
 
  
 
@@ -234,12 +238,12 @@ This solution measures the ultrasonic echo pulse width using a general purpose t
  
 
 ### GPIO Pin Assignment 
-- TRIGGER: PB2 (GPIO output) 
-- ECHO: PB3 (GPIO input) 
-- SW1: PF4 (GPIO input, interrupt) 
-- RED LED: PF1 (GPIO output) 
-- BLUE LED: PF2 (GPIO output) 
-- GREEN LED: PF3 (GPIO output) 
+- TRIGGER: PB2 (GPIO output)ï¿½
+- ECHO: PB3 (GPIO input)ï¿½
+- SW1: PF4 (GPIO input, interrupt)ï¿½
+- RED LED: PF1 (GPIO output)ï¿½
+- BLUE LED: PF2 (GPIO output)ï¿½
+- GREEN LED: PF3 (GPIO output)ï¿½
 
  
 
@@ -251,12 +255,12 @@ This solution measures the ultrasonic echo pulse width using a general purpose t
 
 ### Peripherals Used 
 
-- UART0 (Distance output) 
-- PLL (System clock) 
-- GPTM (Periodic countdown timer ) 
-- GPTM (Edge time capture) 
-- SysTick (Control LED blink) 
-- GPIO Interrupts (Detect sw1 press) 
+- UART0 (Distance output)ï¿½
+- PLL (System clock)ï¿½
+- GPTM (Periodic countdownï¿½timer )ï¿½
+- GPTM (Edge time capture)ï¿½
+-ï¿½SysTickï¿½(Control LED blink)ï¿½
+- GPIO Interrupts (Detect sw1 press)ï¿½
 
 --- 
 
@@ -264,8 +268,8 @@ This solution measures the ultrasonic echo pulse width using a general purpose t
 
 ### External Components 
 
-- Voltage divider on ECHO pin 
-- HC-SR04 Ultrasonic Sensor 
+- Voltage divider on ECHO pinï¿½
+- HC-SR04 Ultrasonic Sensorï¿½
 
 --- 
 
@@ -277,21 +281,21 @@ This solution measures the ultrasonic echo pulse width using a general purpose t
 
 ### Modules and Interfaces(API) 
 
- 
-- `ultrasonic.c / .h` - ultrasonic sensor interface 
-  `uint32_t int ReadDistanceCM(void);` — Triggers sensor and computes distance 
-- `pll.c / .h` - Configure system clock 
-  `void PLL_Init(void);` — Sets system clock to 16 Mhz 
-- `gpio.c / .h`  - Configure gpio pins for LEDs, switches, trigger, echo, intpts 
-  `void GPIO_Init(void);` — Intialize GPIO pins and interrupt settings 
-- `timer_trigger.c / .h` - generate trigger pulse 
-  `void trigger_pulse(void);` — drive trigger pin high 
-- `timer_capture.c / .h` -input edge time capture 
-  `uint32_t_t capture_pulsewidth(void);` — return measured echo pulse width 
-- `systick.c / .h` - control blinking of ledontrol  
-  `void systick_init(void);` — intialize systick with interrupts 
-- `uart.c / .h` - generate trigger pulse 
-  `void uart_string(void);` — send string to pc serial terminal 
+ï¿½
+- `ultrasonic.c / .h`ï¿½- ultrasonic sensor interfaceï¿½
+ï¿½ `uint32_t int ReadDistanceCM(void);` ï¿½ Triggers sensor and computes distanceï¿½
+- `pll.c / .h`ï¿½- Configure system clockï¿½
+ï¿½ `void PLL_Init(void);` ï¿½ Sets system clock to 16 Mhzï¿½
+- `gpio.c / .h`ï¿½ï¿½- Configure gpio pins for LEDs, switches, trigger, echo, intptsï¿½
+ï¿½ `void GPIO_Init(void);` ï¿½ Intialize GPIO pins and interrupt settingsï¿½
+- `timer_trigger.c / .h`ï¿½- generate trigger pulseï¿½
+ï¿½ `void trigger_pulse(void);` ï¿½ drive trigger pin highï¿½
+- `timer_capture.c / .h`ï¿½-input edge time captureï¿½
+ï¿½ `uint32_t_tï¿½capture_pulsewidth(void);` ï¿½ return measured echo pulseï¿½widthï¿½
+- `systick.c / .h`ï¿½- control blinking of ledontrolï¿½ï¿½
+ï¿½ `voidï¿½systick_init(void);`ï¿½ï¿½ï¿½intializeï¿½systickï¿½with interruptsï¿½
+- `uart.c / .h`ï¿½- generate trigger pulseï¿½
+ï¿½ `void uart_string(void);` ï¿½ send string to pc serial terminalï¿½
 
 
 --- 
@@ -299,7 +303,7 @@ This solution measures the ultrasonic echo pulse width using a general purpose t
  
 
 ### Data Flow 
-Sw1 Press -> Trigger Pulse Generation -> HC-SR04 Sensor -> ECHO high pulse -> Time Capture Hardware -> Timestamp DIfference -> Distance Calculation -> LED control logic -> UART0 Output 
+Sw1 Press -> Trigger Pulse Generation -> HC-SR04 Sensor -> ECHO high pulse -> Time Capture Hardware -> Timestampï¿½DIfferenceï¿½-> Distance Calculation -> LED control logic -> UART0 Outputï¿½
  
 
 --- 
@@ -344,21 +348,31 @@ Timer runs at 16 MHz. Using it with 8 bit prescaler makes it a 24 bit timer. Mor
 
 ### Advantages 
 
-**REPLACE ME:** List strengths of this solution. 
+Higher accuracy, hardware directly captures timestamps 
+
+Both edges do not need interrupts 
+
+Measurement accuracy remains stable 
+
+Less logging and less shared variables 
+
+Continuous measurements 
 
  
-
-*Example:* 
-
-- Simpler peripheral configuration 
-
-- Easier to debug 
 
  
 
 ### Tradeoffs 
 
-**REPLACE ME:** List limitations or risks. 
+Input edge time mode requires deeper understanding 
+
+Portability is decreased 
+
+Channels may be needed in multiple locations 
+
+Errors may be harder to detect 
+
+Required deeper understanding with timer hardware
 
  
 
