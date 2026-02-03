@@ -105,26 +105,20 @@ This solution measures the ultrasonic echo pulse using GPIO edge interrupts and 
 **REPLACE ME:** List each software module, its purpose, and at least one public function. 
 
  
-
-- `ultrasonic_gpio.c / .h`   
-
-  `int Ultra_ReadDistanceCM(void);` â€” Triggers sensor and computes distance 
-
-- `pll.c / .h`   
-
-  `void PLL_Init(void);` â€” Sets system clock to 16 Mhz 
-
-- `gpio.c / .h`   
-
-  `void GPIO_Init(void);` â€” Intialize GPIO pins and interrupt settings 
-
-- `ultrasonic_gpio.c / .h`   
-
-  `int Ultra_ReadDistanceCM(void);` â€” Triggers sensor and computes distance 
-
- 
-
- 
+- `ultrasonic.c / .h` - ultrasonic sensor interface 
+  `uint32_t int ReadDistanceCM(void);` — Triggers sensor and computes distance 
+- `pll.c / .h` - Configure system clock 
+  `void PLL_Init(void);` — Sets system clock to 16 Mhz 
+- `gpio.c / .h`  - Configure gpio pins for LEDs, switches, trigger, echo, intpts 
+  `void GPIO_Init(void);` — Intialize GPIO pins and interrupt settings 
+- `timer_trigger.c / .h` - generate trigger pulse 
+  `void trigger_pulse(void);` — drive trigger pin high 
+- `timer_echo.c / .h` - measure echo pulse 
+  `uint32_t_t echo_pulsewidth(void);` — return measured echo high pulse 
+- `systick.c / .h` - control blinking of ledontrol  
+  `void systick_init(void);` — intialize systick with interrupts 
+- `uart.c / .h` - generate trigger pulse 
+  `void uart_string(void);` — send string to pc serial terminal 
 
  
 
@@ -136,16 +130,7 @@ This solution measures the ultrasonic echo pulse using GPIO edge interrupts and 
 
 ### Data Flow 
 
-**REPLACE ME:** Show how data moves through the system from input to output. ASCII diagrams are acceptable. 
-
- 
-
-*Example:* 
-
-``` 
-
-Refer to CECS347 Lecture 1 - Embedded Software Design and Devlopment Process.pptx 
-
+Sw1 Press -> Trigger Pulse Generation -> HC-SR04 Sensor -> ECHO high pulse -> GPIO Rising edge interrupt -> GPIO falling edge interrupt -> Pulse Width calculations -> Distance Calculation -> LED control logic -> UART0 Output 
 ``` 
 
  
@@ -234,15 +219,9 @@ This solution is proposed as our candidate design and will be our first choice f
 
  
 
-## Solution B â€” [REPLACE ME: Solution name] 
+## Solution B â€” [Input Edge Time Capture]
+This solution measures the ultrasonic echo pulse width using a general purpose timer configured in input edge time capture mode. The hardware automatically stores timestamps on both rising and falling edge of the echo signal
 
-**REPLACE ME (High-level description):**   
-
-Describe the core idea of this solution in 2â€“3 sentences. Explain *how* distance is measured and what makes this approach distinct. 
-
- 
-
-*Example:* â€œThis solution measures the ultrasonic echo pulse using GPIO edge interrupts and software timing instead of a hardware capture timer.â€ 
 
  
 
@@ -255,14 +234,12 @@ Describe the core idea of this solution in 2â€“3 sentences. Explain *how* distan
  
 
 ### GPIO Pin Assignment 
-
-**REPLACE ME:** List all pins used by the system. Include TRIGGER, ECHO, LEDs, and buttons. State if they are input, output, or interrupt 
-
- 
-
-*Example:* 
-
-- TRIGGER: PB2 (GPIO output) 
+- TRIGGER: PB2 (GPIO output) 
+- ECHO: PB3 (GPIO input) 
+- SW1: PF4 (GPIO input, interrupt) 
+- RED LED: PF1 (GPIO output) 
+- BLUE LED: PF2 (GPIO output) 
+- GREEN LED: PF3 (GPIO output) 
 
  
 
@@ -274,15 +251,12 @@ Describe the core idea of this solution in 2â€“3 sentences. Explain *how* distan
 
 ### Peripherals Used 
 
-**REPLACE ME:** Identify MCU peripherals required and briefly state their role. 
-
- 
-
-*Example:* 
-
-- UART0 (distance output) 
-
- 
+- UART0 (Distance output) 
+- PLL (System clock) 
+- GPTM (Periodic countdown timer ) 
+- GPTM (Edge time capture) 
+- SysTick (Control LED blink) 
+- GPIO Interrupts (Detect sw1 press) 
 
 --- 
 
@@ -290,15 +264,8 @@ Describe the core idea of this solution in 2â€“3 sentences. Explain *how* distan
 
 ### External Components 
 
-**REPLACE ME:** List all external hardware connected to the MCU. 
-
- 
-
-*Example:* 
-
-- Voltage divider on ECHO pin 
-
- 
+- Voltage divider on ECHO pin 
+- HC-SR04 Ultrasonic Sensor 
 
 --- 
 
@@ -310,36 +277,29 @@ Describe the core idea of this solution in 2â€“3 sentences. Explain *how* distan
 
 ### Modules and Interfaces(API) 
 
-**REPLACE ME:** List each software module, its purpose, and at least one public function. 
+ 
+- `ultrasonic.c / .h` - ultrasonic sensor interface 
+  `uint32_t int ReadDistanceCM(void);` — Triggers sensor and computes distance 
+- `pll.c / .h` - Configure system clock 
+  `void PLL_Init(void);` — Sets system clock to 16 Mhz 
+- `gpio.c / .h`  - Configure gpio pins for LEDs, switches, trigger, echo, intpts 
+  `void GPIO_Init(void);` — Intialize GPIO pins and interrupt settings 
+- `timer_trigger.c / .h` - generate trigger pulse 
+  `void trigger_pulse(void);` — drive trigger pin high 
+- `timer_capture.c / .h` -input edge time capture 
+  `uint32_t_t capture_pulsewidth(void);` — return measured echo pulse width 
+- `systick.c / .h` - control blinking of ledontrol  
+  `void systick_init(void);` — intialize systick with interrupts 
+- `uart.c / .h` - generate trigger pulse 
+  `void uart_string(void);` — send string to pc serial terminal 
 
- 
-
-*Example:* 
-
-- `ultrasonic_gpio.c / .h`   
-
-  `int Ultra_ReadDistanceCM(void);` â€” Triggers sensor and computes distance 
-
- 
 
 --- 
 
  
 
 ### Data Flow 
-
-**REPLACE ME:** Show how data moves through the system from input to output. ASCII diagrams are acceptable. 
-
- 
-
-*Example:* 
-
-``` 
-
-Refer to CECS347 Lecture 1 - Embedded Software Design and Devlopment Process.pptx 
-
-``` 
-
+Sw1 Press -> Trigger Pulse Generation -> HC-SR04 Sensor -> ECHO high pulse -> Time Capture Hardware -> Timestamp DIfference -> Distance Calculation -> LED control logic -> UART0 Output 
  
 
 --- 
