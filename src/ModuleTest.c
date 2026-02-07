@@ -1,49 +1,129 @@
 // ModuleTest.c
-// Course number:
-// Term: 
-// Project number: 
-// Project description:
-// Team #:
-// Team members: 
-
+// Course number: CECS 347
+// Term: Spring 2026
+// Project number: 1
+// Project description: Ultrasonic Ranger Finder
+// Team #: 1
+// Team members: Karl Lakandula, Robert Caranto, Nick Jasperson, Adrian Martinez
 #include "tm4c123gh6pm.h"
+#include "SysTick.h"
+#include "LED.h"
+#include "UART0.h"
+#include <stdbool.h>
+
+// Function Prototypes (external functions from startup.s)
+extern void DisableInterrupts(void); // Disable interrupts
+extern void EnableInterrupts(void);  // Enable interrupts
+extern void WaitForInterrupt(void);  // Go to low power mode while waiting for the next interrupt
+
+#define HALF_S              4000000
+volatile bool swPressed = false;
+volatile uint32_t pressCounter = 0;
 
 // preprocessor directives for module name
 // Example:
-// #define MODULE_1_TEST
+//#define LED_MODULE_TEST
+#define SW_MODULE_TEST
+
+// SW Test function
+static uint32_t fakeDistance(void)
+{
+    static uint8_t idx = 0;
+    const uint32_t testVals[] = {0, 45, 85}; // red, green, blue
+
+    uint32_t d = testVals[idx];
+    idx = (idx + 1) % 3;
+
+    return d;
+}
+
 
 // functions prototypes
 void System_Init(void);
 
 // Example:
-//#if defined(MODULE_1_TEST)
-//void Module_1_Init(void);
-//void Module_1_Test(void);
-//#endif
+#if defined(LED_MODULE_TEST)
+void LED_Module_Test(void);
+#endif
+
+///////////////////////////////
+#if defined(SW_MODULE_TEST)
+void SW_Module_Test(void);
+#endif
 
 int main(void){
 	System_Init();
 	
 	while(1){
 		// Example:
-//		#if defined(MODULE_1_TEST)
-//		Module_1_Test();
-//		#endif
+		#if defined(LED_MODULE_TEST)
+		LED_Module_Test();
+		#endif
+		//////////////
+		#if defined(SW_MODULE_TEST)
+		SW_Module_Test();
+		#endif
 	}
 }
 
 void System_Init(void){
 // Example:
-//	#if defined(MODULE_1_TEST)
-//	Module_1_Init();
-//	#endif
+	#if defined(LED_MODULE_TEST)
+	Switch_LED_Init();
+	SysTick_Init(HALF_S);
+	#endif
+	////////////
+	#if defined(SW_MODULE_TEST)
+	Switch_LED_Init();
+	SysTick_Init(HALF_S);
+	UART0_Init();
+	#endif
 	
 }
 
 // Example:
-//#if defined(MODULE_1)
-//void Module_1_Init(void){
-//}
-//void Module_1_Test(void){
-//}
-//#endif
+#if defined(LED_MODULE_TEST)
+
+void LED_Module_Test(void){
+	LED_Distance_Logic(0);   // red blink
+  for(int i = 0; i < 1280000; i++){}
+
+  LED_Distance_Logic(45);  // green
+  for(int i = 0; i < 1280000; i++){}
+
+  LED_Distance_Logic(85);  // blue
+  for(int i = 0; i < 1280000; i++){}
+}
+#endif
+
+/////////////////
+#if defined(SW_MODULE_TEST)
+
+void SW_Module_Test(void) {
+    if((GPIO_PORTF_DATA_R & SW1_MASK) == 0){
+
+        // simple debounce
+        
+        for(volatile int i = 0; i < 320000; i++){}		
+					
+        uint32_t distance = fakeDistance();
+        LED_Distance_Logic(distance);
+			
+				UART0_OutString((uint8_t *)"The current distance is ");
+				UART0_OutUDec(distance);
+				UART0_OutString((uint8_t *)" cm");
+				UART0_OutCRLF();
+					
+        // simple debounce
+        for(volatile int i = 0; i < 320000; i++){}					
+				}
+		}
+	
+#endif
+		void GPIOPortF_Handler(void){
+	
+	GPIO_PORTF_ICR_R = SW1_MASK;      // acknowledge flag		
+	swPressed = true;
+	
+
+	}

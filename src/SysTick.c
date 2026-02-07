@@ -9,6 +9,7 @@
 #include <stdint.h> // C99 data types
 #include "LED.h"
 #include "SysTick.h"
+#include "UART0.h"
 
 
 extern volatile uint8_t blinkRed;
