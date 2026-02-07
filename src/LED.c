@@ -9,6 +9,7 @@
 #include <stdint.h> // C99 Data Types
 #include "LED.h"
 #include "SysTick.h"
+#include "UART0.h"
 
 // define bit addresses for three onboard LEDs connected to PORTF
 
