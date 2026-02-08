@@ -11,12 +11,13 @@
 #include "UART0.h"
 #include "Ultrasonic_Sensor.h"
 #include <stdbool.h>
+#include "PLL.h"
 
 // Function Prototypes (external functions from startup.s)
 extern void DisableInterrupts(void); // Disable interrupts
 extern void EnableInterrupts(void);  // Enable interrupts
 extern void WaitForInterrupt(void);  // Go to low power mode while waiting for the next interrupt
-
+void PLL_Module_Test(void);
 #define HALF_S              4000000
 volatile bool swPressed = false;
 volatile uint32_t pressCounter = 0;
@@ -25,7 +26,8 @@ volatile uint32_t pressCounter = 0;
 // Example:
 //#define LED_MODULE_TEST
 //#define SW_MODULE_TEST
-#define ULTRASONIC_MODULE_TEST
+//#define ULTRASONIC_MODULE_TEST
+#define PLL_MODULE_TEST
 
 // SW Test function
 static uint32_t fakeDistance(void)
@@ -73,6 +75,9 @@ int main(void){
 		#if defined(ULTRASONIC_MODULE_TEST)
     Ultrasonic_Module_Test();
 		#endif
+		#if defined(PLL_MODULE_TEST)
+		PLL_Module_Test();
+		#endif
 	}
 }
 
@@ -96,6 +101,8 @@ void System_Init(void){
   Ultrasonic_Init();      // HC-SR04 hardware
   EnableInterrupts();
 	#endif
+	#if defined(PLL_MODULE_TEST)
+  #endif
 	
 }
 
@@ -167,6 +174,19 @@ void Ultrasonic_Module_Test(void){
         for(volatile int i = 0; i < 320000; i++){} // debounce
     }
 }
+
+#if defined(PLL_MODULE_TEST)
+void PLL_Module_Test(void)
+{
+  PLL_Init();
+  Switch_LED_Init();
+
+  while(1){
+    LED ^= RED; // toggle LED red
+    Delay1s_SysTick(16000000);
+  }
+}
+#endif
 
 #endif
 		void GPIOPortF_Handler(void){
