@@ -537,6 +537,16 @@
               <FileType>5</FileType>
               <FilePath>..\src\UART0.h</FilePath>
             </File>
+            <File>
+              <FileName>Ultrasonic_Sensor.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\Ultrasonic_Sensor.c</FilePath>
+            </File>
+            <File>
+              <FileName>Ultrasonic_Sensor.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\src\Ultrasonic_Sensor.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
