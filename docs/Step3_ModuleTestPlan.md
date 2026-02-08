@@ -14,7 +14,7 @@ sensor robustness, and correct user feedback via LEDs and UART.
 | Module Name | Description |
 |------------|-------------|
 | GPIO_Switch | SW input to trigger distance measurement |
-|            |                                            |
+| Ultrasonic_Sensor |  Interfaces with the HC-SR04 ultrasonic sensor to perform distance measurements |
 |            |                                |
 |             |                              |
 

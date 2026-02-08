@@ -9,6 +9,7 @@
 #include "SysTick.h"
 #include "LED.h"
 #include "UART0.h"
+#include "Ultrasonic_Sensor.h"
 #include <stdbool.h>
 
 // Function Prototypes (external functions from startup.s)
@@ -23,7 +24,8 @@ volatile uint32_t pressCounter = 0;
 // preprocessor directives for module name
 // Example:
 //#define LED_MODULE_TEST
-#define SW_MODULE_TEST
+//#define SW_MODULE_TEST
+#define ULTRASONIC_MODULE_TEST
 
 // SW Test function
 static uint32_t fakeDistance(void)
@@ -51,6 +53,10 @@ void LED_Module_Test(void);
 void SW_Module_Test(void);
 #endif
 
+#if defined(ULTRASONIC_MODULE_TEST)
+void Ultrasonic_Module_Test(void);
+#endif
+
 int main(void){
 	System_Init();
 	
@@ -62,6 +68,10 @@ int main(void){
 		//////////////
 		#if defined(SW_MODULE_TEST)
 		SW_Module_Test();
+		#endif
+		///////////////
+		#if defined(ULTRASONIC_MODULE_TEST)
+    Ultrasonic_Module_Test();
 		#endif
 	}
 }
@@ -77,6 +87,14 @@ void System_Init(void){
 	Switch_LED_Init();
 	SysTick_Init(HALF_S);
 	UART0_Init();
+	#endif
+	#if defined(ULTRASONIC_MODULE_TEST)
+  DisableInterrupts();
+  Switch_LED_Init();      // RGB LEDs
+  SysTick_Init(HALF_S);   // Red LED blinking
+  UART0_Init();           // PC terminal output
+  Ultrasonic_Init();      // HC-SR04 hardware
+  EnableInterrupts();
 	#endif
 	
 }
@@ -119,6 +137,37 @@ void SW_Module_Test(void) {
 				}
 		}
 	
+#endif
+
+#if defined(ULTRASONIC_MODULE_TEST)
+
+void Ultrasonic_Module_Test(void){
+
+    uint32_t distance;
+
+    // Trigger measurement with SW1
+    if((GPIO_PORTF_DATA_R & SW1_MASK) == 0){
+
+        for(volatile int i = 0; i < 320000; i++){} // debounce
+
+        distance = Ultrasonic_Measure();
+
+        LED_Distance_Logic(distance);
+
+        if(distance == 0){
+            UART0_OutString((uint8_t *)"The current distance is OUT OF RANGE");
+        } else {
+            UART0_OutString((uint8_t *)"The current distance is ");
+            UART0_OutUDec(distance);
+            UART0_OutString((uint8_t *)" cm");
+        }
+
+        UART0_OutCRLF();
+
+        for(volatile int i = 0; i < 320000; i++){} // debounce
+    }
+}
+
 #endif
 		void GPIOPortF_Handler(void){
 	

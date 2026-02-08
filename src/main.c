@@ -10,6 +10,7 @@
 #include "SysTick.h"
 #include "LED.h"
 #include <stdbool.h>
+#include "Ultrasonic_Sensor.h"
 
 
 #define HALF_S              4000000
@@ -55,4 +56,5 @@ void GPIOPortF_Handler(void){
 	GPIO_PORTF_ICR_R = SW1_MASK;      // acknowledge flag		
 	swPressed = true;
 	}
+
 
