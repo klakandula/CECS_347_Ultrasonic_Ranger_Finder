@@ -165,32 +165,26 @@ void SW_Module_Test(void) {
 #if defined(ULTRASONIC_MODULE_TEST)
 
 void Ultrasonic_Module_Test(void){
+    uint32_t ticks;
 
-    uint32_t distance;
-
-    // Trigger measurement with SW1
     if((GPIO_PORTF_DATA_R & SW1_MASK) == 0){
 
-        for(volatile int i = 0; i < 320000; i++){} // debounce
+        for(volatile int i = 0; i < 320000; i++); // debounce
 
-        distance = Ultrasonic_Measure();
+        ticks = Ultrasonic_Measure();
 
-        LED_Distance_Logic(distance);
-
-        if(distance == 0){
-            UART0_OutString((uint8_t *)"The current distance is OUT OF RANGE");
+        if(ticks == ULTRASONIC_OUT_OF_RANGE){
+            UART0_OutString((uint8_t*)"OUT OF RANGE");
         } else {
-            UART0_OutString((uint8_t *)"The current distance is ");
-            UART0_OutUDec(distance);
-            UART0_OutString((uint8_t *)" cm");
+            UART0_OutString((uint8_t*)"Echo ticks = ");
+            UART0_OutUDec(ticks);
         }
-
         UART0_OutCRLF();
 
-        for(volatile int i = 0; i < 320000; i++){} // debounce
+        for(volatile int i = 0; i < 320000; i++); // debounce
     }
 }
-
+#endif
 
 #if defined(TRIGGER_MODULE_TEST)
 void Trigger_Module_Test(void){
