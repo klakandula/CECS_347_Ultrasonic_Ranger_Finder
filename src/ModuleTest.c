@@ -12,6 +12,8 @@
 #include "Ultrasonic_Sensor.h"
 #include <stdbool.h>
 #include "PLL.h"
+#include "Trigger.h"
+
 
 // Function Prototypes (external functions from startup.s)
 extern void DisableInterrupts(void); // Disable interrupts
@@ -28,6 +30,7 @@ volatile uint32_t pressCounter = 0;
 //#define SW_MODULE_TEST
 //#define ULTRASONIC_MODULE_TEST
 //#define PLL_MODULE_TEST
+//#define TRIGGER_MODULE_TEST
 
 // SW Test function
 static uint32_t fakeDistance(void)
@@ -59,6 +62,10 @@ void SW_Module_Test(void);
 void Ultrasonic_Module_Test(void);
 #endif
 
+#if defined(TRIGGER_MODULE_TEST)
+void Trigger_Module_Test(void);
+#endif
+
 int main(void){
 	System_Init();
 	
@@ -78,6 +85,9 @@ int main(void){
 		#if defined(PLL_MODULE_TEST)
 		PLL_Module_Test();
 		#endif
+    		#if defined(TRIGGER_MODULE_TEST)
+    		Trigger_Module_Test();
+    		#endif
 	}
 }
 
@@ -102,6 +112,12 @@ void System_Init(void){
   EnableInterrupts();
 	#endif
 	#if defined(PLL_MODULE_TEST)
+  #endif
+
+	  #if defined(TRIGGER_MODULE_TEST)
+  	DisableInterrupts();
+  	Trigger_Init(50000, 79);   // Timer0A init
+  	EnableInterrupts();
   #endif
 	
 }
@@ -174,6 +190,14 @@ void Ultrasonic_Module_Test(void){
         for(volatile int i = 0; i < 320000; i++){} // debounce
     }
 }
+
+
+#if defined(TRIGGER_MODULE_TEST)
+void Trigger_Module_Test(void){
+  WaitForInterrupt();   // Timer0A ISR runs in background
+}
+#endif
+
 
 #if defined(PLL_MODULE_TEST)
 void PLL_Module_Test(void)
