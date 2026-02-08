@@ -24,10 +24,10 @@ volatile uint32_t pressCounter = 0;
 
 // preprocessor directives for module name
 // Example:
-//#define LED_MODULE_TEST
+#define LED_MODULE_TEST
 //#define SW_MODULE_TEST
 //#define ULTRASONIC_MODULE_TEST
-#define PLL_MODULE_TEST
+//#define PLL_MODULE_TEST
 
 // SW Test function
 static uint32_t fakeDistance(void)
