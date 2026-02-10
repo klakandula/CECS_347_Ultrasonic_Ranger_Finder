@@ -23,14 +23,14 @@ labels: step
 
 ## Feature Checklist
 
-| Feature                | Owner        | Reviewer | GitHub Issue |
-| ---------------------- | -----        | -------- | ------------ |
+| Feature                | Owner        | Reviewer | GitHub Issue                                                                        |
+| ---------------------- | -----        | -------- | ------------                                                                        |
 | Systick/PLL            | Nick         | Karl     | https://github.com/CSULB-CECS-Embedded-Systems/cecs347-project-1-team_1/issues/6    |
 | UART                   | Karl         | Nick     | https://github.com/CSULB-CECS-Embedded-Systems/cecs347-project-1-team_1/issues/7    |
 | LED                    | Karl         | Robert   | https://github.com/CSULB-CECS-Embedded-Systems/cecs347-project-1-team_1/issues/8    |
 | GPTM Compare           | Nick/Robert  | Adrian   | https://github.com/CSULB-CECS-Embedded-Systems/cecs347-project-1-team_1/issues/9    |
 | Trigger                | Nick/Robert  | Karl     | https://github.com/CSULB-CECS-Embedded-Systems/cecs347-project-1-team_1/issues/10   |
-| Ultrasonic Sensor      | Adrian       | Nick      | (link)       |
+| Ultrasonic Sensor      | Adrian       | Nick     | https://github.com/CSULB-CECS-Embedded-Systems/cecs347-project-1-team_1/issues/12   |
 
 ## Integration Order
 
