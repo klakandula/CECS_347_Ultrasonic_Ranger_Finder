@@ -1,6 +1,9 @@
 #ifndef TRIGGER_H
 #define TRIGGER_H
 
-void Trigger_Init(unsigned short period, unsigned char prescale);
+#include <stdint.h>
+
+void TriggerTimer0A_Init(void);
+void TriggerPulse_Timer0A(void);
 
 #endif
