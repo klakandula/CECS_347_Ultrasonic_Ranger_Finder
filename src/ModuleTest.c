@@ -26,7 +26,7 @@ volatile uint32_t pressCounter = 0;
 
 // preprocessor directives for module name
 // Example:
-#define LED_MODULE_TEST
+//#define LED_MODULE_TEST
 //#define SW_MODULE_TEST
 //#define ULTRASONIC_MODULE_TEST
 //#define PLL_MODULE_TEST
@@ -206,7 +206,7 @@ void PLL_Module_Test(void)
 }
 #endif
 
-#endif
+
 		void GPIOPortF_Handler(void){
 	
 	GPIO_PORTF_ICR_R = SW1_MASK;      // acknowledge flag		

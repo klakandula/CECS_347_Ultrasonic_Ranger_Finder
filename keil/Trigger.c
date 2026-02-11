@@ -1,4 +1,6 @@
 #include "tm4c123gh6pm.h"
+
+#include <stdint.h> // C99 data types
 #include "Trigger.h"
 
 #define PF2 (*((volatile unsigned long *)0x40025010))
