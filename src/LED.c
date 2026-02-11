@@ -44,7 +44,7 @@ void LED_Distance_Logic(uint32_t distance){
 void Switch_LED_Init(void) {
   SYSCTL_RCGC2_R |= SYSCTL_RCGC2_F;     	                  // activate F clock
 	while ((SYSCTL_RCGC2_R&SYSCTL_RCGC2_F)!=SYSCTL_RCGC2_F){} // wait for the clock to be ready
-	
+	GPIO_PORTF_LOCK_R = 0x4C4F434B;
   GPIO_PORTF_DIR_R &= ~SW1_MASK;                            // make PF0 in (built-in button)
 	GPIO_PORTF_DIR_R |=(RED|BLUE|GREEN);                      // RGB are OUTPUTs, DIR = 1
   GPIO_PORTF_AFSEL_R &= ~(SW1_MASK|RED|BLUE|GREEN);                  // disable alt funct on PF1-4

@@ -8,6 +8,8 @@
 // 10us @ 16MHz = 160 ticks
 //#define TRIG_TICKS_10US 160
 #define TRIG_TICKS_10US 4000000UL
+#define SW1_MASK 0x10   // PF4
+
 
 void TriggerTimer0A_Init(void){
 
@@ -53,3 +55,5 @@ void Timer0A_Handler(void){
   TIMER0_ICR_R = 0x01;                     // acknowledge timeout
   TRIG_DATA &= ~TRIG_MASK;                 // TRIG LOW (end pulse)
 }
+
+

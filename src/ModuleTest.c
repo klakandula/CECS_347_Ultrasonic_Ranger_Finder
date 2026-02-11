@@ -30,7 +30,7 @@ volatile uint32_t pressCounter = 0;
 //#define SW_MODULE_TEST
 //#define ULTRASONIC_MODULE_TEST
 //#define PLL_MODULE_TEST
-//#define TRIGGER_MODULE_TEST
+#define TRIGGER_MODULE_TEST
 
 // SW Test function
 static uint32_t fakeDistance(void)
@@ -114,9 +114,10 @@ void System_Init(void){
 	#if defined(PLL_MODULE_TEST)
   #endif
 
-	  #if defined(TRIGGER_MODULE_TEST)
-  	DisableInterrupts();
-  	EnableInterrupts();
+	#if defined(TRIGGER_MODULE_TEST)
+	TriggerTimer0A_Init();   // sets up PB6 and Timer0A one-shot to end pulse
+
+  EnableInterrupts();
   #endif
 	
 }
@@ -187,7 +188,15 @@ void Ultrasonic_Module_Test(void){
 
 #if defined(TRIGGER_MODULE_TEST)
 void Trigger_Module_Test(void){
-  WaitForInterrupt();   // Timer0A ISR runs in background
+  if((GPIO_PORTF_DATA_R & SW1_MASK) == 0){
+
+    TriggerPulse_Timer0A();                  // starts pulse, Timer0A ISR ends it
+
+    // debounce
+    for(volatile int i = 0; i < 200000; i++) {}
+
+    while((GPIO_PORTF_DATA_R & SW1_MASK) == 0) {} // wait release
+  }
 }
 #endif
 
