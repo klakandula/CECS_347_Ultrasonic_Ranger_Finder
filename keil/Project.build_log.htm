@@ -22,72 +22,23 @@ Dialog DLL:      TCM.DLL V1.56.6.0
  
 <h2>Project:</h2>
 C:\Users\bober\desktop\cecs347-project-1-team_1\keil\Project.uvprojx
-Project File Date:  02/10/2026
+Project File Date:  02/11/2026
 
 <h2>Output:</h2>
 *** Using Compiler 'V6.24', folder: 'C:\Users\bober\Keil\ARM\ARMCLANG\Bin'
-Build target 'Project'
-Trigger.c(9): error: use of undeclared identifier 'SYSCTL_RCGCTIMER_R'
-    9 |   SYSCTL_RCGCTIMER_R |= 0x01;     // enable Timer0 clock
-      |   ^
-Trigger.c(10): error: use of undeclared identifier 'SYSCTL_RCGCGPIO_R'
-   10 |   SYSCTL_RCGCGPIO_R  |= 0x20;     // enable Port F clock
-      |   ^
-Trigger.c(11): error: use of undeclared identifier 'SYSCTL_RCGCGPIO_R'
-   11 |   while((SYSCTL_RCGCGPIO_R & 0x20) == 0){}
-      |          ^
-Trigger.c(13): error: use of undeclared identifier 'GPIO_PORTF_DIR_R'
-   13 |   GPIO_PORTF_DIR_R |= 0x04;       // PF2 output
-      |   ^
-Trigger.c(14): error: use of undeclared identifier 'GPIO_PORTF_AFSEL_R'
-   14 |   GPIO_PORTF_AFSEL_R &= ~0x04;
-      |   ^
-Trigger.c(15): error: use of undeclared identifier 'GPIO_PORTF_DEN_R'
-   15 |   GPIO_PORTF_DEN_R |= 0x04;
-      |   ^
-Trigger.c(16): error: use of undeclared identifier 'GPIO_PORTF_AMSEL_R'
-   16 |   GPIO_PORTF_AMSEL_R = 0;
-      |   ^
-Trigger.c(17): error: use of undeclared identifier 'GPIO_PORTF_PCTL_R'
-   17 |   GPIO_PORTF_PCTL_R &= ~0x00000F00;
-      |   ^
-Trigger.c(19): error: use of undeclared identifier 'TIMER0_CTL_R'
-   19 |   TIMER0_CTL_R = 0;               // disable Timer0A
-      |   ^
-Trigger.c(20): error: use of undeclared identifier 'TIMER0_CFG_R'
-   20 |   TIMER0_CFG_R = 0x04;            // 16-bit mode
-      |   ^
-Trigger.c(21): error: use of undeclared identifier 'TIMER0_TAMR_R'
-   21 |   TIMER0_TAMR_R = 0x02;           // periodic down-count
-      |   ^
-Trigger.c(22): error: use of undeclared identifier 'TIMER0_TAILR_R'
-   22 |   TIMER0_TAILR_R = period - 1;    // reload value
-      |   ^
-Trigger.c(23): error: use of undeclared identifier 'TIMER0_TAPR_R'
-   23 |   TIMER0_TAPR_R  = prescale;      // prescaler
-      |   ^
-Trigger.c(24): error: use of undeclared identifier 'TIMER0_ICR_R'
-   24 |   TIMER0_ICR_R = 0x01;            // clear timeout flag
-      |   ^
-Trigger.c(25): error: use of undeclared identifier 'TIMER0_IMR_R'
-   25 |   TIMER0_IMR_R = 0x01;            // enable timeout interrupt
-      |   ^
-Trigger.c(27): error: use of undeclared identifier 'NVIC_PRI4_R'
-   27 |   NVIC_PRI4_R = (NVIC_PRI4_R & 0x00FFFFFF) | 0x80000000;
-      |   ^
-Trigger.c(27): error: use of undeclared identifier 'NVIC_PRI4_R'
-   27 |   NVIC_PRI4_R = (NVIC_PRI4_R & 0x00FFFFFF) | 0x80000000;
-      |                  ^
-Trigger.c(28): error: use of undeclared identifier 'NVIC_EN0_R'
-   28 |   NVIC_EN0_R  = 1 << 19;          // enable IRQ 19 (Timer0A)
-      |   ^
-Trigger.c(30): error: use of undeclared identifier 'TIMER0_CTL_R'
-   30 |   TIMER0_CTL_R = 0x01;            // enable Timer0A
-      |   ^
-fatal error: too many errors emitted, stopping now [-ferror-limit=]
-20 errors generated.
+Rebuild target 'Project'
+assembling startup.s...
+compiling UART0.c...
+compiling SysTick.c...
+compiling Ultrasonic_Sensor.c...
+compiling ModuleTest.c...
 compiling Trigger.c...
-".\Project.axf" - 19 Error(s), 0 Warning(s).
+compiling PLL.c...
+compiling LED.c...
+linking...
+Program Size: Code=1164 RO-data=16 RW-data=0 ZI-data=1136  
+FromELF: creating hex file...
+".\Project.axf" - 0 Error(s), 0 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -110,8 +61,7 @@ Package Vendor: Keil
 <h2>Collection of Component Files used:</h2>
 
    * Component: ARM::CMSIS:CORE@6.1.1
-Target not created.
-Build Time Elapsed:  00:00:00
+Build Time Elapsed:  00:00:01
 </pre>
 </body>
 </html>

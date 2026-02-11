@@ -411,11 +411,6 @@
               <FilePath>..\src\SysTick.h</FilePath>
             </File>
             <File>
-              <FileName>tm4c123gh6pm.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>..\src\tm4c123gh6pm.h</FilePath>
-            </File>
-            <File>
               <FileName>ModuleTest.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\src\ModuleTest.c</FilePath>
@@ -505,6 +500,16 @@
               <FileName>Trigger.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Trigger.c</FilePath>
+            </File>
+            <File>
+              <FileName>Trigger.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Trigger.h</FilePath>
+            </File>
+            <File>
+              <FileName>tm4c123gh6pm.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\tm4c123gh6pm.h</FilePath>
             </File>
           </Files>
         </Group>

@@ -116,7 +116,6 @@ void System_Init(void){
 
 	  #if defined(TRIGGER_MODULE_TEST)
   	DisableInterrupts();
-  	Trigger_Init(50000, 79);   // Timer0A init
   	EnableInterrupts();
   #endif
 	
