@@ -421,7 +421,7 @@
                   <RVCTZI>0</RVCTZI>
                   <RVCTOtherData>0</RVCTOtherData>
                   <ModuleSelection>0</ModuleSelection>
-                  <IncludeInBuild>1</IncludeInBuild>
+                  <IncludeInBuild>0</IncludeInBuild>
                   <AlwaysBuild>2</AlwaysBuild>
                   <GenerateAssemblyFile>2</GenerateAssemblyFile>
                   <AssembleAssemblyFile>2</AssembleAssemblyFile>
@@ -515,6 +515,16 @@
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\src\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>GPTM1A.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\GPTM1A.c</FilePath>
+            </File>
+            <File>
+              <FileName>GPTM1A.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\GPTM1A.h</FilePath>
             </File>
           </Files>
         </Group>

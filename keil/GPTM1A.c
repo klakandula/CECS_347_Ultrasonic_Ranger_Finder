@@ -1,3 +1,8 @@
+#include "tm4c123gh6pm.h"
+#include <stdint.h>
+
+
+
 void Timer1A_Init(void){
   SYSCTL_RCGCTIMER_R |= 0x02;   // enable Timer0 clock
   while((SYSCTL_RCGCTIMER_R&0x02)==0){}
