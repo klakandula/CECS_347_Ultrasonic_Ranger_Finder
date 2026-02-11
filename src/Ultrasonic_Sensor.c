@@ -8,17 +8,17 @@ static volatile uint32_t echoEnd;
 static volatile uint8_t echoDone;
 
 /* Echo pin interrupt handler */
-void GPIOPortB_Handler(void){
-    GPIO_PORTB_IBE_R &= ~0x10;
-		GPIO_PORTB_IEV_R |= 0x10; 
+//void GPIOPortB_Handler(void){
+//    GPIO_PORTB_IBE_R &= ~0x10;
+//		GPIO_PORTB_IEV_R |= 0x10; 
 
-    if(GPIO_PORTB_DATA_R & 0x10){
-        echoStart = TIMER3_TAR_R;
-    } else {
-        echoEnd = TIMER3_TAR_R;
-        echoDone = 1;
-    }
-}
+//    if(GPIO_PORTB_DATA_R & 0x10){
+//        echoStart = TIMER3_TAR_R;
+//    } else {
+//        echoEnd = TIMER3_TAR_R;
+//        echoDone = 1;
+//    }
+//}
 
 void Ultrasonic_Init(void){
     SYSCTL_RCGCGPIO_R |= 0x02;

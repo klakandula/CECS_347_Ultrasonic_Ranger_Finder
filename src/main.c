@@ -10,8 +10,14 @@
 #include "SysTick.h"
 #include "LED.h"
 #include <stdbool.h>
+#include <stdint.h>
 #include "Ultrasonic_Sensor.h"
 #include "GPTM1A.h"
+#include "UART0.h"
+#include "Trigger.h"
+#include "PLL.h"
+
+
 
 #define TRIGGER_PIN 		(*((volatile unsigned long *)0x40005200))  // PB7 is the trigger pin	
 #define TRIGGER_VALUE 	0x80   // trigger at bit 7
@@ -23,6 +29,7 @@
 #define HALF_S              4000000
 // function prototypes
 void System_Init(void);
+void UART_Display_Measurement(void);
 
 // Function prototypes
 // External functions from startup.s
@@ -49,16 +56,8 @@ int main(void){
   while(1){
 				done = 0;
 				distance = 0;
-		    if(swPressed){
-        swPressed = false;
-				
-        //busy-wait debounce					
-				for(volatile int i = 0; i < 320000; i++){}
-					
-				pressCounter += 5;
-					if(pressCounter > 80) pressCounter = 0;   // keep 0–80
-						LED_Distance_Logic(pressCounter);
-					}
+
+		    UART_Display_Measurement();
 	}
 }
 
@@ -66,6 +65,9 @@ int main(void){
 void System_Init(void) {
 	Switch_LED_Init();
 	SysTick_Init(HALF_S);
+	UART0_Init();
+	Ultrasonic_Init();
+	PLL_Init();
 }
 	
 void GPIOPortF_Handler(void){
@@ -96,7 +98,7 @@ void PortB_Init(void){
 void GPIOPortB_Handler(void){
 	
 	if (ECHO_PIN==ECHO_VALUE){  // echo pin rising edge is detected, start timing
-		Timer0A_Start();
+		Timer1A_Start();
 	}
 	else { // echo pin falling edge is detected, end timing and calculate distance.
     // The following code is based on the fact that the HCSR04 ultrasonic sensor 
@@ -105,12 +107,30 @@ void GPIOPortB_Handler(void){
 		// The speed of sound is approximately 340 meters per second,?
 		// or ?.0343 c/?S.
     // Distance = (echo pulse width * 0.0343)/2; = ((# of mc)*MC_LEN*SOUND_SPEED)/2
-		Timer0A_Stop();
-		distance = (uint32_t)(Timer0A_Get()*MC_LEN*SOUND_SPEED)/2;		
+		Timer1A_Stop();
+		distance = (uint32_t)(Timer1A_Get()*MC_LEN*SOUND_SPEED)/2;		
 		done = 1;
 	}
   GPIO_PORTB_ICR_R = 0x40;      // acknowledge flag 6
 }
 
 
+	// Takes distance from Ultrasonic 
+void UART_Display_Measurement(void) {
+    if((GPIO_PORTF_DATA_R & SW1_MASK) == 0){
 
+        // simple debounce
+        
+        for(volatile int i = 0; i < 320000; i++){}		
+					
+        LED_Distance_Logic(distance);
+			
+				UART0_OutString((uint8_t *)"The current distance is ");
+				UART0_OutUDec(distance);
+				UART0_OutString((uint8_t *)" cm");
+				UART0_OutCRLF();
+					
+        // simple debounce
+        for(volatile int i = 0; i < 320000; i++){}					
+				}
+		}
