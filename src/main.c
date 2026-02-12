@@ -53,6 +53,7 @@ int main(void){
 	EnableInterrupts();
 	LED_Distance_Logic(0);
 	Timer1A_Init(); 
+	TriggerTimer0A_Init();    
   while(1){
 				done = 0;
 				distance = 0;
@@ -68,12 +69,19 @@ void System_Init(void) {
 	UART0_Init();
 	Ultrasonic_Init();
 	PLL_Init();
+	PortB_Init();
 }
 	
 void GPIOPortF_Handler(void){
 	GPIO_PORTF_ICR_R = SW1_MASK;      // acknowledge flag		
 	swPressed = true;
-	}
+	   TriggerPulse_Timer0A();                  // starts pulse, Timer0A ISR ends it
+
+    // debounce
+    for(volatile int i = 0; i < 200000; i++) {}
+
+    while((GPIO_PORTF_DATA_R & SW1_MASK) == 0) {} // wait release (active low)
+  }
 
 void PortB_Init(void){ 
   SYSCTL_RCGC2_R |= SYSCTL_RCGC2_GPIOB;           // 1) activate clock for Port A
