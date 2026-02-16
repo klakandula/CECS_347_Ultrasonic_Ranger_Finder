@@ -11,7 +11,6 @@
 #include "LED.h"
 #include <stdbool.h>
 #include <stdint.h>
-#include "Ultrasonic_Sensor.h"
 #include "GPTM1A.h"
 #include "UART0.h"
 #include "Trigger.h"
@@ -46,6 +45,9 @@ volatile uint32_t pressCounter = 0;
 static volatile uint8_t done=0;
 static volatile uint32_t distance=0;
 
+static volatile uint8_t echo_state = 0;////
+
+
 int main(void){	
   
 	DisableInterrupts();
@@ -53,22 +55,25 @@ int main(void){
 	EnableInterrupts();
 	LED_Distance_Logic(0);
 	Timer1A_Init(); 
-	TriggerTimer0A_Init();    
-  while(1){
-				done = 0;
-				distance = 0;
+	TriggerTimer0A_Init();  
+	done = 0;
+	distance = 0;
+	while(1){
+    if(done){
+        UART_Display_Measurement();
+        done = 0;
+    }
+}
 
-		    UART_Display_Measurement();
-	}
 }
 
 
 void System_Init(void) {
+	PLL_Init();
 	Switch_LED_Init();
 	SysTick_Init(HALF_S);
 	UART0_Init();
-	Ultrasonic_Init();
-	PLL_Init();
+	
 	PortB_Init();
 }
 	
@@ -78,9 +83,9 @@ void GPIOPortF_Handler(void){
 	   TriggerPulse_Timer0A();                  // starts pulse, Timer0A ISR ends it
 
     // debounce
-    for(volatile int i = 0; i < 200000; i++) {}
+    //for(volatile int i = 0; i < 200000; i++) {}
 
-    while((GPIO_PORTF_DATA_R & SW1_MASK) == 0) {} // wait release (active low)
+   // while((GPIO_PORTF_DATA_R & SW1_MASK) == 0) {} // wait release (active low)
   }
 
 void PortB_Init(void){ 
@@ -125,11 +130,11 @@ void GPIOPortB_Handler(void){
 
 	// Takes distance from Ultrasonic 
 void UART_Display_Measurement(void) {
-    if((GPIO_PORTF_DATA_R & SW1_MASK) == 0){
+   // if((GPIO_PORTF_DATA_R & SW1_MASK) == 0){
 
         // simple debounce
         
-        for(volatile int i = 0; i < 320000; i++){}		
+     //   for(volatile int i = 0; i < 320000; i++){}		
 					
         LED_Distance_Logic(distance);
 			
@@ -140,5 +145,5 @@ void UART_Display_Measurement(void) {
 					
         // simple debounce
         for(volatile int i = 0; i < 320000; i++){}					
-				}
+				//}
 		}

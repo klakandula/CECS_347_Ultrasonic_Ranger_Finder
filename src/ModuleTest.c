@@ -66,30 +66,30 @@ void Ultrasonic_Module_Test(void);
 void Trigger_Module_Test(void);
 #endif
 
-int main(void){
-	System_Init();
-	
-	while(1){
-		// Example:
-		#if defined(LED_MODULE_TEST)
-		LED_Module_Test();
-		#endif
-		//////////////
-		#if defined(SW_MODULE_TEST)
-		SW_Module_Test();
-		#endif
-		///////////////
-		#if defined(ULTRASONIC_MODULE_TEST)
-    Ultrasonic_Module_Test();
-		#endif
-		#if defined(PLL_MODULE_TEST)
-		PLL_Module_Test();
-		#endif
-    		#if defined(TRIGGER_MODULE_TEST)
-    		Trigger_Module_Test();
-    		#endif
-	}
-}
+//int main(void){
+//	System_Init();
+//	
+//	while(1){
+//		// Example:
+//		#if defined(LED_MODULE_TEST)
+//		LED_Module_Test();
+//		#endif
+//		//////////////
+//		#if defined(SW_MODULE_TEST)
+//		SW_Module_Test();
+//		#endif
+//		///////////////
+//		#if defined(ULTRASONIC_MODULE_TEST)
+//    Ultrasonic_Module_Test();
+//		#endif
+//		#if defined(PLL_MODULE_TEST)
+//		PLL_Module_Test();
+//		#endif
+//    		#if defined(TRIGGER_MODULE_TEST)
+//    		Trigger_Module_Test();
+//    		#endif
+//	}
+//}
 
 void System_Init(void){
 // Example:

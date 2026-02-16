@@ -7,58 +7,31 @@ static volatile uint32_t echoStart;
 static volatile uint32_t echoEnd;
 static volatile uint8_t echoDone;
 
-/* Echo pin interrupt handler */
-//void GPIOPortB_Handler(void){
-//    GPIO_PORTB_IBE_R &= ~0x10;
-//		GPIO_PORTB_IEV_R |= 0x10; 
 
-//    if(GPIO_PORTB_DATA_R & 0x10){
-//        echoStart = TIMER3_TAR_R;
-//    } else {
-//        echoEnd = TIMER3_TAR_R;
-//        echoDone = 1;
-//    }
-//}
+
+#define TRIGGER_MASK 0x80  // PB7
+#define ECHO_MASK    0x40  // PB6
 
 void Ultrasonic_Init(void){
-    SYSCTL_RCGCGPIO_R |= 0x02;
-    SYSCTL_RCGCTIMER_R |= 0x0C;
 
-    GPIO_PORTB_DIR_R |= 0x08;
-    GPIO_PORTB_DIR_R &= ~0x10;
+    SYSCTL_RCGCGPIO_R |= SYSCTL_RCGCGPIO_R1;
+    while((SYSCTL_PRGPIO_R & SYSCTL_PRGPIO_R1) == 0) {}
 
-    GPIO_PORTB_DEN_R |= 0x18;
-    GPIO_PORTB_AFSEL_R &= ~0x18;
+    GPIO_PORTB_DIR_R |= TRIGGER_MASK;
+    GPIO_PORTB_DIR_R &= ~ECHO_MASK;
 
-    GPIO_PORTB_IS_R &= ~0x10;
-    GPIO_PORTB_IBE_R |= 0x10;
-    GPIO_PORTB_IM_R |= 0x10;
+    GPIO_PORTB_AFSEL_R &= ~(TRIGGER_MASK | ECHO_MASK);
+    GPIO_PORTB_AMSEL_R &= ~(TRIGGER_MASK | ECHO_MASK);
+
+    GPIO_PORTB_DEN_R |= (TRIGGER_MASK | ECHO_MASK);
+
+    GPIO_PORTB_IS_R  &= ~ECHO_MASK;   // edge-sensitive
+    GPIO_PORTB_IBE_R |=  ECHO_MASK;   // both edges
+    GPIO_PORTB_ICR_R  =  ECHO_MASK;   // clear flag
+    GPIO_PORTB_IM_R  &= ~ECHO_MASK;   // start DISABLED (arm later)
 
     NVIC_EN0_R |= (1 << 1);
-
-    TIMER3_CTL_R = 0;
-    TIMER3_CFG_R = 0x04;
-    TIMER3_TAMR_R = 0x02;
-    TIMER3_TAPR_R = 8;
-    TIMER3_CTL_R |= 0x01;
 }
 
-uint32_t Ultrasonic_Measure(void){
-    uint32_t timeout = 1600000;
 
-    echoDone = 0;
 
-    GPIO_PORTB_DATA_R &= ~0x08;
-    for(int i = 0; i < 10; i++);
-    GPIO_PORTB_DATA_R |= 0x08;
-    for(int i = 0; i < 160; i++);
-    GPIO_PORTB_DATA_R &= ~0x08;
-
-    while(!echoDone && timeout--);
-
-    if(timeout == 0){
-        return ULTRASONIC_OUT_OF_RANGE;
-    }
-
-    return echoStart - echoEnd;
-}

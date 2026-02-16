@@ -2,7 +2,7 @@
 #include "Trigger.h"
 
 // TRIG pin PB6
-#define TRIG_MASK   0x40
+#define TRIG_MASK   0x80
 #define TRIG_DATA   GPIO_PORTB_DATA_R
 // 10us x 16000000
 // 10us @ 16MHz = 160 ticks
