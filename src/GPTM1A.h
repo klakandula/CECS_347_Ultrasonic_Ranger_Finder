@@ -2,7 +2,7 @@
 #define GPTM1A_H
 
 #include <stdint.h>
-
+void Timer1A_Clear(void);
 void SysTick_Init(uint32_t period);
 void Timer1A_Init(void);
 

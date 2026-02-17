@@ -59,10 +59,10 @@ int main(void){
 	done = 0;
 	distance = 0;
 	while(1){
-    if(done){
-        UART_Display_Measurement();
-        done = 0;
-    }
+		done = 0;
+		//distance = 0;
+    UART_Display_Measurement();
+		while(!done);
 }
 
 }
