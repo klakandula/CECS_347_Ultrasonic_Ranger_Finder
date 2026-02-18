@@ -1,37 +1,51 @@
 #include "ultrasonic_sensor.h"
+#include "GPTM1A.h"
 #include "tm4c123gh6pm.h"
 #include <stdint.h>
 #include <stdbool.h>
 
-static volatile uint32_t echoStart;
-static volatile uint32_t echoEnd;
-static volatile uint8_t echoDone;
-
-
-
 #define TRIGGER_MASK 0x80  // PB7
 #define ECHO_MASK    0x40  // PB6
 
-void Ultrasonic_Init(void){
+#define MC_LEN       0.0625
+#define SOUND_SPEED  0.0343
 
-    SYSCTL_RCGCGPIO_R |= SYSCTL_RCGCGPIO_R1;
-    while((SYSCTL_PRGPIO_R & SYSCTL_PRGPIO_R1) == 0) {}
+volatile uint32_t distance = 0;
+volatile uint8_t done = 0;
 
-    GPIO_PORTB_DIR_R |= TRIGGER_MASK;
-    GPIO_PORTB_DIR_R &= ~ECHO_MASK;
+void Ultrasonic_Init(void){ 
+  SYSCTL_RCGC2_R |= SYSCTL_RCGC2_GPIOB;           
+  while ((SYSCTL_RCGC2_R & SYSCTL_RCGC2_GPIOB) != SYSCTL_RCGC2_GPIOB){}
 
-    GPIO_PORTB_AFSEL_R &= ~(TRIGGER_MASK | ECHO_MASK);
-    GPIO_PORTB_AMSEL_R &= ~(TRIGGER_MASK | ECHO_MASK);
+  GPIO_PORTB_PCTL_R &= ~0xFF000000;  
+  GPIO_PORTB_AMSEL_R &= ~0xC0;      
+  GPIO_PORTB_DIR_R &= ~ECHO_MASK;        // PB6 input
+  GPIO_PORTB_DIR_R |= TRIGGER_MASK;      // PB7 output
+  GPIO_PORTB_AFSEL_R &= ~0xC0;      
+  GPIO_PORTB_DEN_R |= 0xC0;         
 
-    GPIO_PORTB_DEN_R |= (TRIGGER_MASK | ECHO_MASK);
+  GPIO_PORTB_IS_R &= ~ECHO_MASK;         
+  GPIO_PORTB_IBE_R |= ECHO_MASK;         
+  GPIO_PORTB_IEV_R &= ~ECHO_MASK;        
+  GPIO_PORTB_ICR_R = ECHO_MASK;          
+  GPIO_PORTB_IM_R |= ECHO_MASK;          
 
-    GPIO_PORTB_IS_R  &= ~ECHO_MASK;   // edge-sensitive
-    GPIO_PORTB_IBE_R |=  ECHO_MASK;   // both edges
-    GPIO_PORTB_ICR_R  =  ECHO_MASK;   // clear flag
-    GPIO_PORTB_IM_R  &= ~ECHO_MASK;   // start DISABLED (arm later)
-
-    NVIC_EN0_R |= (1 << 1);
+  NVIC_PRI0_R = (NVIC_PRI0_R & 0xFFFF1FFF) | 0x00006000; 
+  NVIC_EN0_R |= 0x00000002;              
 }
 
+void GPIOPortB_Handler(void){
+	
+  if(GPIO_PORTB_DATA_R & ECHO_MASK){  
+    Timer1A_Start();
+  }
+  else { 
+    Timer1A_Stop();
+    distance = (uint32_t)(Timer1A_Get() * MC_LEN * SOUND_SPEED) / 2;		
+    done = 1;
+  }
+
+  GPIO_PORTB_ICR_R = ECHO_MASK;      
+}
 
 

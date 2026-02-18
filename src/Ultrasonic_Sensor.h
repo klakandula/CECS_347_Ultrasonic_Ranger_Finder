@@ -3,9 +3,10 @@
 
 #include <stdint.h>
 
-#define ULTRASONIC_OUT_OF_RANGE   0xFFFFFFFF
-
 void Ultrasonic_Init(void);
-uint32_t Ultrasonic_Measure(void);
+
+// allow main to read results (minimal change version)
+extern volatile uint32_t distance;
+extern volatile uint8_t done;
 
 #endif
