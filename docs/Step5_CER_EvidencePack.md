@@ -18,12 +18,12 @@ Evidence files are stored in `/evidence/` and linked below.
 
 ### Claim 2 (R2)
 **Claim:** The system meets response-time requirements from SW1 press to final output update.
-**Evidence:** `/evidence/filename`  
-**Reasoning:** Measured latency is below the specified threshold. (SW1 interrupt -> trigger -> echo timing -> computation -> UART print + LED update) is consistently below the chosen threshold. Timing captures show behavior across repeated trials
+**Evidence:** `/evidence/FullSystem_Working.mp4`     
+**Reasoning:** Measured latency is below the specified threshold. (SW1 interrupt -> trigger -> echo timing -> computation -> UART print + LED update) appears to be below 0.2 sec and appears as instant. 
 
 ### Claim 3 (R3)
 **Claim:** The system safely handles out-of-range and invalid echo cases without crashing or producing unsafe LED behavior.
-**Evidence:** `/evidence/filename`  
+**Evidence:** `/evidence/OutOfRange.mov` 
 **Reasoning:** When no valid echo pulse is detected within the defined timeout window, the firmware does not block indefinitely. Instead it returns a safe state and prints “OUT OF RANGE.” This demonstrates robustness and satisfies the requirement that unsafe failures are prevented.
 
 ### Claim 4 (R4)
@@ -40,8 +40,8 @@ Evidence files are stored in `/evidence/` and linked below.
 | R1 | End-to-end test  | `/evidence/FullSystem_BLUE_LED.png`, |                                                         `/evidence/FullSystem_RED_LED.png`   |  
                           `/evidence/FullSystem_GREEN_LED.png` |   
                           `/evidence/FullSystem_Working.mp4`   |
-| R2 | Performance test | `/evidence/filename` 
-| R3 | Performance test   |                      |
+| R2 | Performance test | `/evidence/FullSystem_Working.mp4`   |
+| R3 | Performance test | `/evidence/FullSystem_Working.mp4`   |
 | R4 |  | |
 
 
