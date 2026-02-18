@@ -9,15 +9,24 @@ Evidence files are stored in `/evidence/` and linked below.
 ## Claim–Evidence–Reasoning (CER) [Expand As needed]
 
 ### Claim 1 (R1)
-**Claim:** The system processes valid input end-to-end.  
+**Claim:** The system processes valid input end-to-end. Processes a valid measurement request end-to-end (SW1 -> distance → LED + UART output).  
 **Evidence:** `/evidence/filename`    
-**Reasoning:** Logs show successful data flow through all integrated modules.
+**Reasoning:** Logs show successful data flow through all integrated modules. The UART log shows correctly formatted strings (“The current distance is Xcm.” or “OUT OF RANGE.”) after SW1 presses, and the video demonstrates that the displayed LED state remains unchanged between measurements
 
 ### Claim 2 (R2)
-**Claim:** The system meets response-time requirements.  
+**Claim:** The system meets response-time requirements from SW1 press to final output update.
 **Evidence:** `/evidence/filename`  
-**Reasoning:** Measured latency is below the specified threshold.
+**Reasoning:** Measured latency is below the specified threshold. (SW1 interrupt -> trigger -> echo timing -> computation -> UART print + LED update) is consistently below the chosen threshold. Timing captures show behavior across repeated trials
 
+### Claim 3 (R3)
+**Claim:** The system safely handles out-of-range and invalid echo cases without crashing or producing unsafe LED behavior.
+**Evidence:** `/evidence/filename`  
+**Reasoning:** When no valid echo pulse is detected within the defined timeout window, the firmware does not block indefinitely. Instead it returns a safe state and prints “OUT OF RANGE.” This demonstrates robustness and satisfies the requirement that unsafe failures are prevented.
+
+### Claim 4 (R4)
+**Claim:** Echo timing method implementation (two solutions) works and is comparable
+**Evidence:** `/evidence/filename`  
+**Reasoning:** 
 
 ---
 
@@ -25,17 +34,17 @@ Evidence files are stored in `/evidence/` and linked below.
 
 | Requirement | Test Method | Evidence |
 |------------|------------|----------|
-| R1 | End-to-end test | `/evidence/filename` |
+| R1 | End-to-end test  | `/evidence/filename` |
 | R2 | Performance test | `/evidence/filename` |
-| |  |  |
-| |  | |
-|  |  |  |
+| R3 | Peformace test   |  |
+| R4 |  | |
+
 
 ---
 
 ## Rejected AI Suggestion
-**Suggestion:** Remove input validation to improve performance.  
-**Reason Rejected:** Testing showed this caused unsafe failures and violated R3.
+**Suggestion:** Remove input validation / timeout handling to improve performance. 
+**Reason Rejected:** Removing validation caused unsafe failures (infinite wait when echo is missing, incorrect distance when pulse is noisy), and violated R3 robustness. Evidence logs show the system can hang or output misleading distances without the timeout/validation checks.
 
 ---
 
