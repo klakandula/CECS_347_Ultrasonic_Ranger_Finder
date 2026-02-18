@@ -34,7 +34,8 @@ Evidence files are stored in `/evidence/` and linked below.
 
 | Requirement | Test Method | Evidence |
 |------------|------------|----------|
-| R1 | End-to-end test  | `/evidence/FullSystem_BLUE_LED.png`, |                                                         `/evidence/FullSystem_RED_LED.png`   |  
+| R1 | End-to-end test  | `/evidence/FullSystem_BLUE_LED.png`, |                                                         
+                          `/evidence/FullSystem_RED_LED.png`   |  
                           `/evidence/FullSystem_GREEN_LED.png` |   
                           `/evidence/FullSystem_Working.mp4`   |
 | R2 | Performance test | `/evidence/FullSystem_Working.mp4`   |
