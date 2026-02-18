@@ -10,7 +10,10 @@ Evidence files are stored in `/evidence/` and linked below.
 
 ### Claim 1 (R1)
 **Claim:** The system processes valid input end-to-end. Processes a valid measurement request end-to-end (SW1 -> distance → LED + UART output).  
-**Evidence:** `/evidence/filename`    
+**Evidence:** `/evidence/FullSystem_BLUE_LED.png` 
+              `/evidence/FullSystem_RED_LED.png`    
+              `/evidence/FullSystem_GREEN_LED.png`    
+              `/evidence/FullSystem_Working.mp4`    
 **Reasoning:** Logs show successful data flow through all integrated modules. The UART log shows correctly formatted strings (“The current distance is Xcm.” or “OUT OF RANGE.”) after SW1 presses, and the video demonstrates that the displayed LED state remains unchanged between measurements
 
 ### Claim 2 (R2)
@@ -34,9 +37,11 @@ Evidence files are stored in `/evidence/` and linked below.
 
 | Requirement | Test Method | Evidence |
 |------------|------------|----------|
-| R1 | End-to-end test  | `/evidence/filename` |
-| R2 | Performance test | `/evidence/filename` |
-| R3 | Peformace test   |  |
+| R1 | End-to-end test  | `/evidence/FullSystem_BLUE_LED.png`, |                                                         `/evidence/FullSystem_RED_LED.png`   |  
+                          `/evidence/FullSystem_GREEN_LED.png` |   
+                          `/evidence/FullSystem_Working.mp4`   |
+| R2 | Performance test | `/evidence/filename` 
+| R3 | Performance test   |                      |
 | R4 |  | |
 
 
