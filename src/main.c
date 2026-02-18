@@ -137,7 +137,13 @@ void UART_Display_Measurement(void) {
      //   for(volatile int i = 0; i < 320000; i++){}		
 					
         LED_Distance_Logic(distance);
-			
+				
+				if(distance < 2 || distance > 400){
+				UART0_OutString((uint8_t *)"The current distance is ");
+				UART0_OutString((uint8_t *)" OUT OF RANGE");
+				UART0_OutCRLF();					
+					
+				} else {
 				UART0_OutString((uint8_t *)"The current distance is ");
 				UART0_OutUDec(distance);
 				UART0_OutString((uint8_t *)" cm");
@@ -145,5 +151,5 @@ void UART_Display_Measurement(void) {
 					
         // simple debounce
         for(volatile int i = 0; i < 320000; i++){}					
-				//}
+				}
 		}
