@@ -23,10 +23,6 @@ Evidence files are stored in `/evidence/` and linked below.
 **Evidence:** `/evidence/OutOfRange.mov` 
 **Reasoning:** When no valid echo pulse is detected within the defined timeout window, the firmware does not block indefinitely. Instead it returns a safe state and prints “OUT OF RANGE.” This demonstrates robustness and satisfies the requirement that unsafe failures are prevented.
 
-### Claim 4 (R4)
-**Claim:** Echo timing method implementation (two solutions) works and is comparable
-**Evidence:** `/evidence/filename`  
-**Reasoning:** 
 
 ---
 
@@ -34,13 +30,12 @@ Evidence files are stored in `/evidence/` and linked below.
 
 | Requirement | Test Method | Evidence |
 |------------|------------|----------|
-| R1 | End-to-end test  | `/evidence/FullSystem_BLUE_LED.png`, |                                                         
-                          `/evidence/FullSystem_RED_LED.png`   |  
-                          `/evidence/FullSystem_GREEN_LED.png` |   
+| R1 | End-to-end test  | `/evidence/FullSystem_BLUE_LED.png`,                                
+                          `/evidence/FullSystem_RED_LED.png`     
+                          `/evidence/FullSystem_GREEN_LED.png`    
                           `/evidence/FullSystem_Working.mp4`   |
 | R2 | Performance test | `/evidence/FullSystem_Working.mp4`   |
-| R3 | Performance test | `/evidence/FullSystem_Working.mp4`   |
-| R4 |  | |
+| R3 | Performance test | `/evidence/FullSystem_Working.mp4`  |
 
 
 ---
