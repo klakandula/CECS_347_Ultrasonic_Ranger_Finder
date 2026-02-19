@@ -1,3 +1,10 @@
+// PLL.c
+// PLL Initialization Module 
+// Nick Jasperson
+// 2/6/2026
+// The purpose of this module is to set clock speed to 16MHz
+
+
 #include <stdint.h>
 #include "PLL.h"
 #include "tm4c123gh6pm.h"

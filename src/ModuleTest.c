@@ -1,10 +1,10 @@
 // ModuleTest.c
-// Course number: CECS 347
-// Term: Spring 2026
-// Project number: 1
+// Course number:       CECS 347
+// Term:                Spring 2026
+// Project number:      1
 // Project description: Ultrasonic Ranger Finder
-// Team #: 1
-// Team members: Karl Lakandula, Robert Caranto, Nick Jasperson, Adrian Martinez
+// Team #:              1
+// Team members:        Karl Lakandula, Robert Caranto, Nick Jasperson, Adrian Martinez
 #include "tm4c123gh6pm.h"
 #include "SysTick.h"
 #include "LED.h"
@@ -53,7 +53,6 @@ void System_Init(void);
 void LED_Module_Test(void);
 #endif
 
-///////////////////////////////
 #if defined(SW_MODULE_TEST)
 void SW_Module_Test(void);
 #endif
@@ -97,12 +96,18 @@ void System_Init(void){
 	Switch_LED_Init();
 	SysTick_Init(HALF_S);
 	#endif
-	////////////
+	
+	
+	//-------------------------------------------------------------------//
+	
 	#if defined(SW_MODULE_TEST)
 	Switch_LED_Init();
 	SysTick_Init(HALF_S);
 	UART0_Init();
 	#endif
+	
+	//-------------------------------------------------------------------//
+	
 	#if defined(ULTRASONIC_MODULE_TEST)
   DisableInterrupts();
   Switch_LED_Init();      // RGB LEDs
@@ -111,17 +116,22 @@ void System_Init(void){
   Ultrasonic_Init();      // HC-SR04 hardware
   EnableInterrupts();
 	#endif
+	
+	//-------------------------------------------------------------------//
+	
 	#if defined(PLL_MODULE_TEST)
   #endif
-
+	
+  //-------------------------------------------------------------------//
+	
 	#if defined(TRIGGER_MODULE_TEST)
 	TriggerTimer0A_Init();   // sets up PB6 and Timer0A one-shot to end pulse
-
   EnableInterrupts();
   #endif
 	
 }
 
+//-------------------------------------------------------------------//
 // Example:
 #if defined(LED_MODULE_TEST)
 
@@ -137,7 +147,7 @@ void LED_Module_Test(void){
 }
 #endif
 
-/////////////////
+//-------------------------------------------------------------------//
 #if defined(SW_MODULE_TEST)
 
 void SW_Module_Test(void) {
@@ -162,6 +172,8 @@ void SW_Module_Test(void) {
 	
 #endif
 
+//-------------------------------------------------------------------//		
+		
 #if defined(ULTRASONIC_MODULE_TEST)
 
 void Ultrasonic_Module_Test(void){
@@ -173,18 +185,20 @@ void Ultrasonic_Module_Test(void){
 
         ticks = Ultrasonic_Measure();
 
-        if(ticks == ULTRASONIC_OUT_OF_RANGE){
-            UART0_OutString((uint8_t*)"OUT OF RANGE");
-        } else {
-            UART0_OutString((uint8_t*)"Echo ticks = ");
-            UART0_OutUDec(ticks);
-        }
+					if(ticks == ULTRASONIC_OUT_OF_RANGE){
+							UART0_OutString((uint8_t*)"OUT OF RANGE");
+					} else {
+							UART0_OutString((uint8_t*)"Echo ticks = ");
+							UART0_OutUDec(ticks);
+					}
         UART0_OutCRLF();
 
         for(volatile int i = 0; i < 320000; i++); // debounce
     }
 }
 #endif
+
+//-------------------------------------------------------------------//
 
 #if defined(TRIGGER_MODULE_TEST)
 void Trigger_Module_Test(void){
@@ -200,6 +214,7 @@ void Trigger_Module_Test(void){
 }
 #endif
 
+//-------------------------------------------------------------------//
 
 #if defined(PLL_MODULE_TEST)
 void PLL_Module_Test(void)
@@ -214,11 +229,11 @@ void PLL_Module_Test(void)
 }
 #endif
 
+//-------------------------------------------------------------------//
 
-		void GPIOPortF_Handler(void){
+void GPIOPortF_Handler(void){
 	
 	GPIO_PORTF_ICR_R = SW1_MASK;      // acknowledge flag		
 	swPressed = true;
 	
-
-	}
+}

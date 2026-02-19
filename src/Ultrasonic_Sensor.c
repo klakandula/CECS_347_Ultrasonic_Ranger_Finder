@@ -1,3 +1,12 @@
+// Ultrasonic_Sensor.c
+// Ultrasonic Sensor Initialization Module 
+// Adrian Martinez, Nick Jasperson
+// 2/3/2026
+// The purpose of this module is to use the initialize Ultrasonic sensor to measure the 
+// distance of an object using trigger and echo pin
+
+
+
 #include "ultrasonic_sensor.h"
 #include "GPTM1A.h"
 #include "tm4c123gh6pm.h"

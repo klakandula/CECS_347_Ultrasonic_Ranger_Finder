@@ -1,3 +1,10 @@
+// GPTM1A.c
+// General Purpose Timer 1A Initialization Module 
+// Nick Jasperson
+// 2/6/2026
+// The purpose of this module is to initialize a period countdown timer 
+// to measure echo of the Ultrasonic sensor
+
 #include "tm4c123gh6pm.h"
 #include <stdint.h>
 

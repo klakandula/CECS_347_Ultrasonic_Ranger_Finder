@@ -1,10 +1,10 @@
 //// main.c
-//// Course number:
-//// Term: 
-//// Project number: 
-//// Project description:
-//// Team #:
-//// Team members: 
+//// Course number:       CECS 347
+//// Term:                Spring 2026
+//// Project number:      1
+//// Project description: An Ultrasonic Ranger Finder
+//// Team #:              1
+//// Team members:        Karl Lakandula, Robert Caranto, Nick Jasperson, Adrian Martinez
 
 #include "tm4c123gh6pm.h"
 #include "SysTick.h"
@@ -57,13 +57,12 @@ int main(void){
 	TriggerTimer0A_Init();  
 	done = 0;
 	distance = 0;
+	
 	while(1){
 		done = 0;
-		//distance = 0;
     UART_Display_Measurement();
 		while(!done);
-}
-
+	}
 }
 
 
@@ -80,23 +79,12 @@ void GPIOPortF_Handler(void){
 	GPIO_PORTF_ICR_R = SW1_MASK;      // acknowledge flag		
 	swPressed = true;
 	   TriggerPulse_Timer0A();                  // starts pulse, Timer0A ISR ends it
-
-    // debounce
-    //for(volatile int i = 0; i < 200000; i++) {}
-
-   // while((GPIO_PORTF_DATA_R & SW1_MASK) == 0) {} // wait release (active low)
   }
 
 	
-	
-	
 	// Takes distance from Ultrasonic 
 void UART_Display_Measurement(void) {
-   // if((GPIO_PORTF_DATA_R & SW1_MASK) == 0){
-
-        // simple debounce
-        
-     //   for(volatile int i = 0; i < 320000; i++){}		
+		
 					
         LED_Distance_Logic(distance);
 				
