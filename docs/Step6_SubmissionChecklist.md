@@ -266,7 +266,7 @@ Development Steps and Task Assignments
 
   
 
-Project Planning and Milestones – First we read through the instructions and figured out what our goal was with each module. We reviewed the requirements and designed the system deciding how  
+Project Planning and Milestones – First we read through the instructions and figured out what our goal was with each module and six step design. We reviewed the requirements and designed the system deciding how and commparing two different solutions. We made sure to align github branches with project phases.
 
   
 
